@@ -1,0 +1,44 @@
+def evaluar_recurso(registro):
+    """
+    Calcula la suma total de horas semanales de un recurso
+    y clasifica su jornada laboral.
+    Formato de registro: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+    """
+    total_horas = 0
+    # Recorremos desde el índice 1 hasta el final para sumar solo las horas
+    for i in range(1, len(registro)):
+        total_horas += registro[i]
+    
+    # Lógica de negocio para clasificar la jornada
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+        
+    return total_horas, clasificacion
+
+
+def main():
+    # Matriz con 4 recursos: [Nombre del recurso, Lunes, Martes, Miércoles, Jueves, Viernes]
+    matriz_horas = [
+        ["Carlos Gómez", 8, 8, 9, 8, 9],     # Total: 42 -> Sobretiempo
+        ["María López", 8, 8, 8, 8, 8],      # Total: 40 -> Horario estándar
+        ["Andrés Ruiz", 7, 8, 7, 8, 6],      # Total: 36 -> Horario estándar
+        ["Laura Torres", 9, 9, 8, 9, 8]      # Total: 43 -> Sobretiempo
+    ]
+    
+    print("=== REPORTE SEMANAL DE HORAS TRABAJADAS ===\n")
+    
+    # Procesar cada fila (recurso) de la matriz
+    for recurso in matriz_horas:
+        nombre = recurso[0]
+        total, jornada = evaluar_recurso(recurso)
+        
+        print(f"Recurso: {nombre}")
+        print(f"  - Total horas semanales: {total} horas")
+        print(f"  - Clasificación: {jornada}")
+        print("-" * 42)
+
+
+if __name__ == "__main__":
+    main()
